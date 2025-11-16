@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build Your Smoothie</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1> Smoothie Builder</h1>
+
+    <!-- Smoothie Order Form -->
+    <form id="smoothieForm">
+        <label for="size">Choose a size:</label>
+        <select id="size" required>
+            <option value="">Select</option>
+            <option value="Small">Small ($4)</option>
+            <option value="Medium">Medium ($6)</option>
+            <option value="Large">Large ($8)</option>
+        </select>
+
+        <!-- Choosing the base for the smoothie -->
+        <label>Choose your base:</label>
+        <select id="base" required>
+            <option value="">Select a liquid base</option>
+            <option value="Water">Water</option>
+            <option value="Almond Milk">Almond Milk</option>
+            <option value="Coconut Water">Coconut Water</option>
+            <option value="Orange Juice">Orange Juice</option>
+        </select>
+
+        <!-- Ingredients for the smoothie -->
+        <label>Ingredients (choose up to 5):</label>
+        <div class="ingredients">
+            <label><input type="checkbox" value="Banana" data-price="1"> Banana ($1)</label>
+            <label><input type="checkbox" value="Strawberries" data-price="1.5"> Strawberries ($1.50)</label>
+            <label><input type="checkbox" value="Blueberries" data-price="2"> Blueberries ($2)</label>
+            <label><input type="checkbox" value="Spinach" data-price="1"> Spinach ($1)</label>
+            <label><input type="checkbox" value="Protein Powder" data-price="2"> Protein Powder ($2)</label>
+        </div>
+
+        <label for="sweetener">Sweetener:</label>
+        <select id="sweetener">
+            <option value="None">None</option>
+            <option value="Honey">Honey</option>
+            <option value="Sugar">Sugar</option>
+            <option value="Stevia">Stevia</option>
+        </select>
+
+        <button type="submit" id="orderBtn">Order Smoothie</button>
+    </form>
+
+    <!-- Smoothie Output -->
+    <div id="output"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
