@@ -31,3 +31,24 @@ class Smoothie {
     }
 }
 
+//Handle form submission
+document.getElementById("smoothieForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const size = document.getElementById("size").value;
+    const base = document.getElementById("base").value;
+    const sweetener = document.getElementById("sweetener").value;
+
+    //Collection of ingredients with their price
+    const ingredientCheckboxes = document.querySelectorAll(".ingredients input:checked");
+    const ingredients = [...ingredientCheckboxes].map(item => ({
+        name: item.value,
+        price: item.dataset.price
+    }));
+
+    //Create a Smoothie
+    const smoothie = new Smoothie(size, base, ingredients, sweetener);
+
+    //Output the description
+    document.getElementById("output").innerHTML = smoothie.getDescription();
+});
